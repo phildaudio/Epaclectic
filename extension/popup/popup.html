@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epaclectic</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="mark" aria-hidden="true">E<span>p</span></span><div><h1>Epaclectic</h1><p>LIGHT + SOUND CONTROL</p></div></div>
+    <label class="switch master"><span>Power</span><input type="checkbox" data-key="master"><span class="track" aria-hidden="true"></span></label>
+  </header>
+  <div id="status" role="status" aria-live="polite">Connecting to this tab...</div>
+  <p id="save-error" role="alert" hidden></p>
+  <main>
+    <section class="module light" aria-labelledby="light-title">
+      <div class="module-head"><div><h2 id="light-title">Light Compressor</h2><p>Reduce brightness changes over time</p></div><label class="switch"><input type="checkbox" data-key="video" aria-label="Enable Light Compressor"><span class="track" aria-hidden="true"></span></label></div>
+      <label class="timing-mode" for="timing-mode"><span>Playback mode</span><select id="timing-mode" data-key="timingMode" aria-describedby="timing-help"><option value="performance">Performance</option><option value="time">Time optimization</option></select></label>
+      <fieldset id="light-controls">
+        <legend class="sr-only">Light Compressor controls</legend>
+        <div class="bands">
+          <div class="band mid">
+            <div class="band-title"><h3>Mid-Light Reduction</h3></div>
+            <label class="fader-label" for="mid">Amount <output data-show="midSlope" for="mid"></output></label>
+            <div class="fader-well"><div class="scale" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div><input id="mid" class="fader" type="range" min="0" max="100" step="1" data-key="midSlope" aria-label="Mid-Light Reduction" aria-describedby="mid-help"><div class="ticks" aria-hidden="true"></div></div>
+            <p id="mid-help" class="band-help">Higher = more reduction</p>
+          </div>
+          <label class="band-link"><input id="link-light" type="checkbox" data-key="linkLight" aria-describedby="link-help">Link</label>
+          <div class="band hi">
+            <div class="band-title"><h3>Hi-Light Reduction</h3></div>
+            <label class="fader-label" for="hi">Amount <output data-show="videoStrength" for="hi"></output></label>
+            <div class="fader-well"><div class="scale" aria-hidden="true"><span>400%</span><span>200%</span><span>0%</span></div><input id="hi" class="fader" type="range" min="0" max="4" step="0.05" data-key="videoStrength" aria-label="Hi-Light Reduction" aria-describedby="hi-help"><div class="ticks" aria-hidden="true"></div></div>
+            <p id="hi-help" class="band-help">Higher = more reduction</p>
+          </div>
+        </div>
+        <div class="shared"><label class="control" for="area"><span>Wide-area reduction <output data-show="areaWeight" for="area"></output></span><input id="area" type="range" min="0" max="1" step="0.05" data-key="areaWeight"></label><label class="control" for="hold-sensitivity" title="Higher sensitivity allows the fallback when heavy reduction obscures a smaller area."><span>Hold sensitivity <output data-show="holdArea" for="hold-sensitivity"></output></span><input id="hold-sensitivity" type="range" min="0" max="100" step="1" data-key="holdArea" aria-describedby="hold-help"></label><p id="hold-help" class="sr-only">Higher sensitivity allows the fallback when heavy reduction obscures a smaller area. Frame hold must be enabled in Advanced controls. Zero is the least sensitive setting, not off.</p></div>
+      </fieldset>
+    </section>
+    <section class="module sound" aria-labelledby="sound-title">
+      <div class="module-head"><div><h2 id="sound-title">Sound Safety</h2><p>Soften sudden loud sounds</p></div><label class="switch"><input type="checkbox" data-key="audio" aria-label="Enable Sound Safety"><span class="track" aria-hidden="true"></span></label></div>
+      <fieldset id="sound-controls"><legend class="sr-only">Sound Safety controls</legend><label class="control" for="sound"><span>Compression <output data-show="audioStrength" for="sound"></output></span><input id="sound" type="range" min="0" max="1" step="0.05" data-key="audioStrength"></label><div class="endpoints"><span>Less</span><span>100% = maximum</span></div><label class="check"><input type="checkbox" data-key="audioAutoGain" aria-describedby="audio-gain-help"> Auto gain compensation</label><p id="audio-gain-help" class="sr-only">Slowly restores some level after compression, up to 6 dB, within the existing peak ceiling.</p></fieldset>
+    </section>
+    <details class="advanced" id="advanced">
+      <summary><span>Advanced controls</span><span class="summary-note">Motion, picture &amp; sync</span></summary>
+      <p class="explanation">Hi-Light sets overall flash reduction. Mid-Light shapes mid-sized brightness changes. Both increase reduction upward; their percentages are control amounts, not measured light removal. These affect the same processor, not independent bands. <span id="link-help">Link moves both faders by the same proportion of travel, keeping their relative positions until either reaches its limit. Enabling Link does not change their values.</span></p>
+      <details class="group"><summary>Frame hold &amp; motion</summary>
+        <label class="check"><input type="checkbox" data-key="safeFrameHold"> Hold when reduction obscures the picture</label>
+        <p class="explanation">Light changes are reduced first. Hold sensitivity sets how much of the picture must remain heavily darkened before a content hold is used as a fallback. Performance waits for sustained heavy reduction; Time optimization uses the fallback sooner. Zero is least sensitive, not off. Failure and buffering holds are separate.</p>
+        <label class="control"><span>Hold release <output data-show="holdReleaseMs"></output></span><input type="range" min="0" max="3000" step="50" data-key="holdReleaseMs"></label>
+        <label class="control"><span>Frame cycle <output data-show="frameCycle"></output></span><input type="range" min="0" max="10" step="0.25" data-key="frameCycle"></label>
+        <label class="control"><span>Crossfade length <output data-show="crossfadeMs"></output></span><input type="range" min="50" max="5000" step="50" data-key="crossfadeMs"></label>
+        <label class="control"><span>Crossfade easing <output data-show="crossfadeEase"></output></span><input type="range" min="0" max="1" step="0.05" data-key="crossfadeEase"></label>
+        <label class="control"><span>Smear opacity <output data-show="smearOpacity"></output></span><input type="range" min="0" max="1" step="0.05" data-key="smearOpacity"></label>
+        <label class="control"><span>Wide-area dissolve <output data-show="areaDissolve"></output></span><input type="range" min="0" max="1" step="0.05" data-key="areaDissolve"></label>
+        <p class="explanation">Lowers the effective frame rate and cross-fades to each new frame, from live at 0 down to about 3 per second at full. Softens fast changes across the whole picture; 0 is off.</p>
+      </details>
+      <details class="group"><summary>Highlight ceiling &amp; response</summary>
+        <p class="explanation">These shape highlight and brightness handling, separate from the Hi/Mid response to change. On each of these, higher means more reduction.</p>
+        <label class="control"><span>Highlight reduction <output data-show="compThreshold"></output></span><input type="range" min="0" max="100" step="1" data-key="compThreshold"></label>
+        <label class="control"><span>Ratio <output data-show="compRatio"></output></span><input type="range" min="1" max="20" step="0.5" data-key="compRatio"></label>
+        <label class="control"><span>Attack <output data-show="compAttackMs"></output></span><input type="range" min="0" max="500" step="5" data-key="compAttackMs"></label>
+        <label class="control"><span>Release <output data-show="compReleaseMs"></output></span><input type="range" min="0" max="3000" step="50" data-key="compReleaseMs"></label>
+        <label class="control"><span>Brightness reduction <output data-show="compCeiling"></output></span><input type="range" min="0" max="100" step="1" data-key="compCeiling"></label>
+        <label class="control"><span>Rise damping <output data-show="limiterRate"></output></span><input type="range" min="0" max="100" step="1" data-key="limiterRate"></label>
+      </details>
+      <details class="group"><summary>Timing &amp; startup</summary>
+        <p id="timing-help" class="explanation">Performance can add buffer during uneven processing, up to 500 ms. Time optimization uses at most 150 ms, with earlier fallback holds when reduction obscures the picture and frame hold is enabled. Audio follows the chosen picture delay; a held picture temporarily stops matching audio. Extra buffer cannot recover dropped frames or fix sustained overload.</p>
+        <label class="control"><span>Base lookahead <output data-show="lookaheadMs"></output></span><input type="range" min="100" max="500" step="10" data-key="lookaheadMs"></label>
+        <label class="control"><span>Audio sync offset <output data-show="syncOffsetMs"></output></span><input type="range" min="-100" max="100" step="5" data-key="syncOffsetMs"></label>
+        <label class="check"><input type="checkbox" data-key="autoActivate"> Start automatically on every page</label>
+        <button id="activate" type="button">Activate on this tab</button>
+      </details>
+      <details class="group" id="safety"><summary>Unsupported video &amp; failures</summary>
+        <label class="check"><input type="checkbox" data-key="coverUnprotected"> Cover video that cannot be processed</label>
+        <label class="check"><input type="checkbox" data-key="failsafeFreeze"> Freeze on last suitable frame</label>
+        <p class="explanation">If analysis fails or too little video is buffered, hold the last suitable frame. Sound keeps playing. A lost rendering context uses the cover instead.</p>
+      </details>
+    </details>
+  </main>
+  <footer><span class="prototype">PROTOTYPE</span><p>Not medically validated. Cannot guarantee safe content.</p></footer>
+  <script src="../src/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Epaclectic (untested prototype)",
+  "version": "0.2.0",
+  "description": "Experimental, medically unvalidated softening of flashing video and sudden loud audio.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_popup": "popup/popup.html", "default_title": "Epaclectic" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "js": [
+        "src/settings.js",
+        "src/flash-analyzer.js",
+        "src/audio-chain.js",
+        "src/hold-controller.js",
+        "src/luminance-control.js",
+        "src/timing-control.js",
+        "src/video-chain.js",
+        "src/content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["src/limiter-worklet.js"], "matches": ["<all_urls>"] }
+  ]
+}

@@ -1,0 +1,17 @@
+Welcome to Epaclectic!
+
+Thanks for helping test the extension! Your feedback will help improve how it softens brightness changes and sudden loud sounds, and make the controls easier to use.
+
+How to install from the ZIP
+1. Download the ZIP and extract all files into a permanent folder.
+2. Open Chrome and enter chrome://extensions in the address bar.
+3. Turn on Developer mode in the top-right corner.
+4. Click Load unpacked.
+5. Select the extracted folder containing manifest.json. You may need to open an extension subfolder.
+6. Click Chrome’s puzzle-piece Extensions button and pin Epaclectic.
+7. Refresh your video tab, then click Epaclectic to open its controls.
+Keep the extracted folder in place; Chrome loads the extension from there.
+
+
+
+This is an experimental prototype, not medically validated, and it cannot guarantee safe content. Thanks for your time and feedback!

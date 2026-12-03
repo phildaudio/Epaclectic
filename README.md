@@ -6,6 +6,10 @@ A Chrome extension (Manifest V3) that softens flashing and brightness changes in
 
 This is an experimental prototype, not medically validated, and it cannot guarantee safe content.
 
+## Permissions
+
+Epaclectic asks to run on all websites (`<all_urls>`). It needs this to see the video and audio of any page you choose to use it on. Everything runs on your computer and nothing is sent anywhere. See `PRIVACY.md`.
+
 ## Install (developer mode)
 
 1. Download or clone this project into a permanent folder.

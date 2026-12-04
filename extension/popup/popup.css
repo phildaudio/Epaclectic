@@ -1,5 +1,5 @@
-:root {
-  color-scheme: light dark;
+:root[data-theme="light"] {
+  color-scheme: light;
   --bg:#f3f6f5; --panel:#ffffff; --line:#d5dde0; --text:#1c2427; --muted:#5a676c;
   --control:#e4ebed; --control-hover:#d6e0e3; --control-border:#8fa0a7;
   --track:#cfd8dc; --track-border:#8fa0a7; --thumb:#6b7b82; --thumb-on:#b4ccc6; --thumb-on-dot:#ffffff;
@@ -13,9 +13,11 @@
   --select-bg:#ffffff; --prototype:#9a5b12; --check:#1f7a6a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#121619; --panel:#1b2125; --line:#343e44; --text:#f0f2f1; --muted:#a1aeb3;
+/* Dark is the default: it applies with no data-theme attribute too. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#121619; --panel:#1b2125; --line:#343e44; --text:#f0f2f1; --muted:#a1aeb3;
     --control:#2b383f; --control-hover:#384a54; --control-border:#61767f;
     --track:#343e44; --track-border:#68757c; --thumb:#b1bdc2; --thumb-on:#b4ccc6; --thumb-on-dot:#182721;
     --advanced:#181e22; --status-bg:#20282c; --status-line:#39464d; --status-text:#c5d1d5;
@@ -26,8 +28,9 @@
     --mark-a:#efbd76; --mark-b:#77cbbd; --mark-border:#4b5a60;
     --accent:#c2d2db; --accent-default:#c2d2db; --accent-warm:#edbd7a; --accent-cool:#7bd0c1; --accent-sound:#aebff1;
     --select-bg:#263238; --prototype:#d7bb86; --check:#9ac6bd;
-  }
 }
+
+#themeToggle { width:auto; margin:0; padding:3px 8px; font-size:10px; }
 
 * { box-sizing:border-box; }
 body { width:460px; margin:0; padding:12px; background:var(--bg); color:var(--text); font:12px/1.4 "Segoe UI",system-ui,sans-serif; }

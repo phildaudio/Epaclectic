@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Epaclectic</title>
   <link rel="stylesheet" href="popup.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="brand"><span class="mark" aria-hidden="true">E<span>p</span></span><div><h1>Epaclectic</h1><p>LIGHT + SOUND CONTROL</p></div></div>
-    <label class="switch master"><span>Power</span><input type="checkbox" data-key="master"><span class="track" aria-hidden="true"></span></label>
+    <button id="themeToggle" type="button">Light mode</button><label class="switch master"><span>Power</span><input type="checkbox" data-key="master"><span class="track" aria-hidden="true"></span></label>
   </header>
   <div id="status" role="status" aria-live="polite">Connecting to this tab...</div>
   <p id="save-error" role="alert" hidden></p>
